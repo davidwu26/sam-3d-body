@@ -39,8 +39,8 @@ class BaseModel(BaseLightningModule):
         is_full: bool = False,  # whether for full_branch
         crop_hand: int = 0,
     ) -> torch.Tensor:
-        image_mean = self.image_mean if not is_full else self.full_image_mean
-        image_std = self.image_std if not is_full else self.full_image_std
+        image_mean = (self.image_mean if not is_full else self.full_image_mean).to(inputs.device)
+        image_std = (self.image_std if not is_full else self.full_image_std).to(inputs.device)
 
         if inputs.max() > 1 and image_mean.max() <= 1.0:
             inputs = inputs / 255.0
